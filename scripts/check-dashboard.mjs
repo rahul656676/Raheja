@@ -5,7 +5,7 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import React from 'react';
 function storage(){const map=new Map();return{getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,String(v)),removeItem:k=>map.delete(k)}}
 globalThis.localStorage=storage();globalThis.sessionStorage=storage();globalThis.window=Object.assign(new EventTarget(),{innerWidth:1440});
-const source=readFileSync(new URL('../src/main.jsx',import.meta.url),'utf8').replace("createRoot(document.getElementById('root')).render(<LoginGate><App/></LoginGate>);",'export {App};');
+const source=readFileSync(new URL('../src/main.jsx',import.meta.url),'utf8').replace("createRoot(document.getElementById('root')).render(<BackendGate><LoginGate><App/></LoginGate></BackendGate>);",'export {App};');
 mkdirSync(new URL('../.tools',import.meta.url),{recursive:true});
 await build({stdin:{contents:source,resolveDir:new URL('../src',import.meta.url).pathname.replace(/^\/(\w:)/,'$1'),loader:'jsx'},bundle:true,platform:'node',format:'esm',packages:'external',loader:{'.css':'empty'},outfile:new URL('../.tools/render-check.mjs',import.meta.url).pathname.replace(/^\/(\w:)/,'$1')});
 const {App}=await import('../.tools/render-check.mjs');

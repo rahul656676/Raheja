@@ -2,7 +2,11 @@
 
 React, Tailwind CSS and Vite frontend demonstration for Mindspace Airoli East (MSA) and Mindspace Gigaplex (MSG).
 
-## Run locally
+## Public and local modes
+
+The Vercel URL is a standalone dummy-data frontend. A separate local FastAPI backend now persists dummy accounts, permissions, camera configuration, incidents, approval workflows and audit records in SQLite. It runs only on `127.0.0.1:9030`. See [backend setup and architecture](backend/README.md). The local backend is excluded from Vercel deployment.
+
+## Run the public-style frontend locally
 
 ```sh
 npm ci
@@ -15,7 +19,7 @@ npm run dev
 npm run build
 ```
 
-Vercel imports this repository using the Vite framework preset, build command `npm run build`, and output directory `dist`. The included configuration supports SPA navigation. No backend or environment variables are required.
+Vercel imports this repository using the Vite framework preset, build command `npm run build`, and output directory `dist`. The included configuration supports SPA navigation. The public demo requires no backend or environment variables.
 
 ## Demo features
 
@@ -53,4 +57,20 @@ Configuration check:
 
 ```sh
 node scripts/check-configuration.mjs
+```
+
+## Full local application
+
+```powershell
+./start-local.ps1
+```
+
+Open http://127.0.0.1:9030/ for the database-backed local application, or `/docs` for its API reference. Use the same listed dummy credentials. The backend uses an original implementation informed by architectural references, not a copy of Lake Group code, records or credentials. Live computer-vision models and remote federation remain unconnected.
+
+Additional checks:
+
+```sh
+python -m unittest backend.test_api -v
+node scripts/check-local-integration.mjs
+node scripts/check-page-controls.mjs
 ```

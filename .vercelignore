@@ -6,3 +6,6 @@ dist
 *.log
 *.pid
 .env*
+backend/
+*.ps1
+*.bat

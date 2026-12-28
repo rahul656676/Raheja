@@ -6,17 +6,21 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 9020",
     "build": "vite build",
-    "preview": "vite preview --host 127.0.0.1 --port 9021"
+    "preview": "vite preview --host 127.0.0.1 --port 9021",
+    "test:ui": "node scripts/check-demo-users.mjs && node scripts/check-workflows.mjs && node scripts/check-ui-refinements.mjs && node scripts/check-dashboard.mjs && node scripts/check-demo-experience.mjs && node scripts/check-configuration.mjs && node scripts/check-page-controls.mjs",
+    "test:backend": "python -m unittest backend.test_api -v && node scripts/check-local-integration.mjs",
+    "local": "python -m uvicorn backend.main:app --host 127.0.0.1 --port 9030"
   },
   "dependencies": {
+    "lucide-react": "^0.468.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "lucide-react": "^0.468.0"
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "vite": "^6.0.0",
+    "@tailwindcss/vite": "^4.0.0",
     "@vitejs/plugin-react": "^4.3.4",
+    "react-test-renderer": "^19.2.4",
     "tailwindcss": "^4.0.0",
-    "@tailwindcss/vite": "^4.0.0"
+    "vite": "^6.0.0"
   }
 }
