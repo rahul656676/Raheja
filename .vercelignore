@@ -1,0 +1,8 @@
+.vercel
+.git
+node_modules
+.tools
+dist
+*.log
+*.pid
+.env*

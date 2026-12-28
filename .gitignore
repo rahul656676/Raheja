@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.vercel/
+.openai/
+.tools/
+.env
+.env.*
+*.log
+*.pid
+.DS_Store

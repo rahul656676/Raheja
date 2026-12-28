@@ -1,0 +1,28 @@
+import assert from'node:assert/strict';
+function storage(){const map=new Map();return{getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,String(v)),removeItem:k=>map.delete(k)}}
+globalThis.localStorage=storage();globalThis.sessionStorage=storage();globalThis.window=new EventTarget();
+const user=await import('../src/demo-identity.js'),flow=await import('../src/workflow.js');
+const alert={id:'MSA-15-test',site:'MSA',usecase:'ANPR – Number Plates',status:'Open',timestamp:new Date(Date.now()-600000).toISOString(),owner:'Demo operator',camera:'Demo Camera 01'};
+const proposed={status:'Resolved',assessment:'Confirmed',owner:'Demo · Safety lead',justification:'Checked the dummy evidence and completed the response.'};
+user.loginWithDemoCredentials('msa.operator','Operator@123');
+assert.throws(()=>flow.requestAction({...alert,site:'MSG'},proposed),/cannot request/);
+assert.throws(()=>flow.requestAction(alert,{...proposed,justification:''}),/justification/);
+flow.acknowledgeAlert(alert);assert.equal(flow.mergedAlert(alert).status,'Acknowledged');
+const request=flow.requestAction(alert,proposed);
+assert.equal(flow.mergedAlert(alert).status,'Acknowledged','Submission cannot apply unapproved changes');
+assert.throws(()=>flow.requestAction(alert,proposed),/already has/);
+assert.throws(()=>flow.decideRequest(request.id,'Approved','Okay'),/cannot approve/);
+user.loginWithDemoCredentials('msg.supervisor','Supervisor@123');
+assert.throws(()=>flow.decideRequest(request.id,'Approved','Okay'),/cannot approve/);
+user.loginWithDemoCredentials('admin.demo','Super@123');
+assert.throws(()=>flow.decideRequest(request.id,'Approved',''),/reason/);
+flow.decideRequest(request.id,'Approved','Response verified against the demo evidence.');
+assert.equal(flow.mergedAlert(alert).status,'Resolved');assert.equal(flow.mergedAlert(alert).approvedBy,'Demo Super Admin');
+assert.throws(()=>flow.decideRequest(request.id,'Rejected','Try twice'),/already been decided/);
+assert.deepEqual(flow.timelineFor(alert).map(e=>e.title),['Incident detected','Assigned for response','Alert acknowledged','Action submitted for approval','Action approved']);
+const own=flow.requestAction({...alert,id:'MSA-own'},proposed);assert.throws(()=>flow.decideRequest(own.id,'Approved','My own'),/different approver/);
+const rejected=flow.requestAction({...alert,id:'MSA-reject'},proposed);
+user.loginWithDemoCredentials('siteadmin.demo','Site@123');flow.decideRequest(rejected.id,'Rejected','Please provide a clearer justification.');assert.equal(flow.mergedAlert({...alert,id:'MSA-reject'}).status,'Open');
+user.loginWithDemoCredentials('viewer.demo','Viewer@123');assert.throws(()=>flow.acknowledgeAlert(alert),/cannot acknowledge/);assert.throws(()=>flow.requestAction(alert,proposed),/cannot request/);
+assert(user.readDemoAudit().some(a=>a.action==='Action approved'));assert(user.readDemoAudit().some(a=>a.action==='Action rejected'));
+console.log('Passed acknowledgment, scope checks, submission isolation, duplicate prevention, role restrictions, independent approval, rejection, timeline and audit checks.');

@@ -1,0 +1,9 @@
+export const USE_CASES=['Face Recognition – Blacklist','Face Detection','Loitering','Perimeter Intrusion (PIDS)','Patrol & QRT Response','Lone Working','Hydrant Tampering','Fire & Smoke Detection','Evacuation Headcount','Water Logging / Flooding','Traffic Congestion','Wrong-Side Driving','Accident Detection','Helmet Compliance','ANPR – Number Plates','No Parking','Stationary Vehicle','Crowd Detection','Pet Movement','Directional Headcount','Over-dimension Load','Waiting Time / Queue'];
+export const DEFAULT_ACCESS={operator:[USE_CASES[7],USE_CASES[13],USE_CASES[14]],supervisor:[USE_CASES[2],USE_CASES[3],USE_CASES[5],USE_CASES[7],USE_CASES[17]],viewer:[USE_CASES[10],USE_CASES[17],USE_CASES[19]]};
+export function allowedSites(user){return user?.role==='super_admin'?['MSA','MSG']:(user?.sites||[]).filter(s=>['MSA','MSG'].includes(s))}
+export function allowedCases(user){return user?.role==='super_admin'?USE_CASES:user?.usecases||DEFAULT_ACCESS[user?.role]||USE_CASES}
+export function canSee(user,site,usecase){return !!user&&allowedSites(user).includes(site)&&(!usecase||allowedCases(user).includes(usecase))}
+export function canReview(user){return ['super_admin','site_admin','supervisor','operator'].includes(user?.role)}
+export function canConfigure(user){return ['super_admin','site_admin'].includes(user?.role)}
+export function canOpen(user,page){if(!user)return false;if(USE_CASES.includes(page))return allowedCases(user).includes(page);if(page==='User Management')return user.role==='super_admin';if(['Configuration','Site Connections'].includes(page))return canConfigure(user);if(page==='Action Log Approvals')return ['super_admin','site_admin','supervisor','operator'].includes(user.role);return true}
+export function canReadAudit(user,row){return canSee(user,row.site)&&(['super_admin','site_admin','auditor'].includes(user?.role)||row.actorId===user?.id)}

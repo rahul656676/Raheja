@@ -1,0 +1,46 @@
+# Raheja — TOPFORCE Dashboard
+
+React, Tailwind CSS and Vite frontend demonstration for Mindspace Airoli East (MSA) and Mindspace Gigaplex (MSG).
+
+## Run locally
+
+```sh
+npm ci
+npm run dev
+```
+
+## Production build
+
+```sh
+npm run build
+```
+
+Vercel imports this repository using the Vite framework preset, build command `npm run build`, and output directory `dist`. The included configuration supports SPA navigation. No backend or environment variables are required.
+
+## Demo features
+
+- Campus/use-case permissions, six dummy login roles, Super Admin user management and browser-local audit.
+- Date/time filters in IST, incident sorting, response-age indicators and repeat grouping.
+- Sample snapshots, image search by incident metadata, evidence previews and incident drawers with timelines.
+- Approval comparison and independent approval/rejection with justification.
+- Filtered report previews with selected-column CSV, JSON and printable HTML downloads.
+- Simulated camera/health monitoring, hourly summaries and alert/report escalation routing preview.
+- Responsive layouts, mobile incident cards, keyboard controls and reduced-motion support.
+- TOPFORCE wordmark branding. Saved camera views are intentionally absent.
+
+## Demo limitations
+
+All images and incidents are fictional samples. Each alert uses the same generated photo. Accounts, permissions, actions and audit records use browser storage; they are not shared across users or browsers. Public dummy credentials appear on the login page. Do not enter real passwords or sensitive information.
+
+Live AI detection, camera connections, secure backend authentication, durable audits, email/SMS delivery and background scheduling are not connected. Minute refresh and hourly summaries run while the page is open. Hosting the static frontend on Vercel keeps the demo available when the development computer is off.
+
+## Checks
+
+```sh
+node scripts/check-demo-users.mjs
+node scripts/check-workflows.mjs
+node scripts/check-ui-refinements.mjs
+node scripts/check-dashboard.mjs
+node scripts/check-demo-experience.mjs
+npm run build
+```
