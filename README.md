@@ -44,3 +44,13 @@ node scripts/check-dashboard.mjs
 node scripts/check-demo-experience.mjs
 npm run build
 ```
+
+## Configuration workspace
+
+Configuration follows the Lake Group layout with Cameras & Streams, Use Cases, and Sites tabs, adapted to TOPFORCE's assigned campus/use-case scope. Administrators can add/edit/pause/delete demo cameras, assign multiple use cases, draw normalized ANPR ROI polygons, adjust per-camera thresholds and batch presets, save site locations and campus preferences. Camera Monitor uses the same stored camera records. Preview frames, model thresholds, retention and masking remain demo settings; no stream or model connection is made. RTSP examples use reserved `.invalid` hosts without credentials.
+
+Configuration check:
+
+```sh
+node scripts/check-configuration.mjs
+```
