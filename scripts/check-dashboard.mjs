@@ -15,7 +15,7 @@ for(const [username,password]of Object.entries(api.DEMO_PASSWORDS)){
  api.loginWithDemoCredentials(username,password);const user=api.activeDemoUser(),html=renderToStaticMarkup(React.createElement(App));
  assert(html.includes('/assets/topforce-logo.webp'),username+' logo');
  assert(html.includes('/assets/demo-evidence.png'),username+' evidence thumbnails');
- assert(html.indexOf('Coverage by use case')<html.indexOf('Incident filters'),username+' table ordering');
+ assert(html.indexOf('Coverage by use case')<html.indexOf('Incident filters'),username+' table ordering');assert(html.indexOf('Matching alerts')<html.indexOf('Coverage by use case'),username+' summary cards above coverage');assert.equal((html.match(/Click to filter demo incidents/g)||[]).length,4,username+' single set of summary cards');
  if(user.role!=='super_admin')assert(!html.includes('title="User Management"'),username+' account page hidden');
  if(user.role==='operator'){assert(!html.includes('Mindspace Gigaplex'));assert(!html.includes('title="Crowd Detection"'));assert(html.includes('title="ANPR – Number Plates"'));}
  for(const site of ['MSA','MSG'])for(const name of p.USE_CASES)assert.equal(p.canSee(user,site,name),p.allowedSites(user).includes(site)&&p.allowedCases(user).includes(name));
